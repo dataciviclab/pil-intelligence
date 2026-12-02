@@ -59,3 +59,24 @@ def test_delta_pp():
     assert sources.delta_pp(5.0, 4.0) == "+1.0pp"
     assert sources.delta_pp(4.01, 4.0) is None
     assert sources.delta_pp(None, 4.0) is None
+
+
+def test_con_usa_open_connection_con_identita(monkeypatch):
+    """`_con` deve dichiarare l'identità GCS nella connessione persistente.
+
+    Il test non tocca la rete: azzera le tabelle e verifica la config della
+    connessione. Salta finché lab-connectors non espone `open_connection`.
+    """
+    import lab_connectors.duckdb as lc
+
+    if not hasattr(lc, "open_connection"):
+        import pytest
+
+        pytest.skip("lab-connectors senza open_connection (lab-connectors#111)")
+
+    import sources
+
+    monkeypatch.setattr(sources, "_TABLES", ())
+    con = sources._con()
+    ua = con.execute("SELECT current_setting('custom_user_agent')").fetchone()[0]
+    assert ua == "dcl-pil-dashboard/0.1.0"
