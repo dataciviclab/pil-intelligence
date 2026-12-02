@@ -7,10 +7,16 @@ Legge i mart da GCS in produzione, dai parquet locali in sviluppo
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+
+# Identità nei usage log GCS: senza, le letture della dashboard risultano
+# `duckdb/vX python/3.12`, indistinguibili da build, MCP o script.
+# Va impostata prima di qualunque connessione (le connessioni sono lazy).
+os.environ.setdefault("DCL_CLIENT_NAME", "dcl-pil-dashboard/0.1.0")
 
 PREFIX = "pil-intelligence/"
 SLUG = "pil_intelligence"
@@ -57,9 +63,11 @@ def _mart_url(table: str) -> str:
 
 @st.cache_resource(show_spinner=False)
 def _con():
-    import duckdb
+    from lab_connectors.duckdb import open_connection
 
-    con = duckdb.connect(":memory:")
+    # Connessione persistente (cache di Streamlit): serve la factory, non
+    # `safe_connect` che la chiuderebbe all'uscita dal blocco.
+    con = open_connection()
     for t in _TABLES:
         con.execute(f"CREATE TABLE {t} AS SELECT * FROM read_parquet('{_mart_url(t)}')")
     return con
