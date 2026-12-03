@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "pil-intelligence",
   "source_repo": "dataciviclab/pil-intelligence",
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-12-03",
   "gcs": {
     "clean": "year",
     "prefix": "pil-intelligence/"
@@ -28,6 +28,107 @@
         "start": 1975,
         "end": 2026
       },
+      "columns": [
+        {
+          "name": "year",
+          "type": "BIGINT",
+          "role": "dimension",
+          "semantic_type": "year"
+        },
+        {
+          "name": "geo",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "nuts_code"
+        },
+        {
+          "name": "geo_label_en",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "nuts_level",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "country_code"
+        },
+        {
+          "name": "nuts_parent_code",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "nuts_code"
+        },
+        {
+          "name": "nuts_parent_label_en",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "popolazione",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pil_procapite_eur",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "gva_totale_mio",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "occupati_migliaia",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "produttivita_lavoro_eur",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "presenze_turistiche_migliaia",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "reati_per_100k",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "gfcf_totale_mio",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "gva_procapite_eur",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "gva_per_lavoratore_eur",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "tasso_occupazione_pct",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "gfcf_su_va_pct",
+          "type": "DOUBLE",
+          "role": "metric"
+        }
+      ],
       "mart_refs": [
         "pil_intelligence__mart_hub",
         "pil_intelligence__mart_settori",
@@ -41,7 +142,7 @@
         "pil_intelligence__mart_convergenza"
       ],
       "last_run": {
-        "at": "2026-11-25T11:56:43.707015+00:00",
+        "at": "2026-12-03T08:45:40.472295+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
